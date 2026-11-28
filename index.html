@@ -2,8 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="planexc-page" content="05a919e900f521048094f4bf">
 <title>PlanExc site</title>
 <style>
+:root{--z:0px}
+body{font-size:calc(16px + var(--z))}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;height:100%}
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#1c1c28;background:#eef0f6}
@@ -12,86 +16,90 @@ button{display:inline-flex;align-items:center;justify-content:center;line-height
 input,select,textarea{font:inherit;color:#1c1c28;background:#fff;border:1px solid #b9bccd;border-radius:6px}
 #app{max-width:520px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column;background:#fff}
 .top{background:#3f3f9a;color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.top b{font-size:15px}.top span{display:block;font-size:11px;opacity:.9}
-.sync{height:32px;background:#33cccc;color:#0b2f2f;border:none;font-size:13px;font-weight:600;white-space:nowrap}
+.top b{font-size:calc(15px + var(--z))}.top span{display:block;font-size:calc(11px + var(--z));opacity:.9}
+.sync{height:32px;background:#33cccc;color:#0b2f2f;border:none;font-size:calc(13px + var(--z));font-weight:600;white-space:nowrap}
 .sync.off{background:#e0b341}
 .tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;background:#33cccc;padding:4px 4px 0}
-.tabs button{height:34px;border:none;background:transparent;color:#0b2f2f;font-size:13px;font-weight:500;border-radius:8px 8px 0 0}
+.tabs button{height:34px;border:none;background:transparent;color:#0b2f2f;font-size:calc(13px + var(--z));font-weight:500;border-radius:8px 8px 0 0}
 .tabs button.on{background:#fff;color:#3f3f9a;font-weight:700;box-shadow:inset 0 3px 0 #3f3f9a}
-.bar0{display:flex;justify-content:space-between;align-items:center;padding:5px 10px;background:#f5f6fa;border-bottom:1px solid #d9dbe6;font-size:12px}
-.bar0 button{height:28px;border-color:#3f3f9a;color:#3f3f9a;font-size:12px}
+.bar0{display:flex;justify-content:space-between;align-items:center;padding:5px 10px;background:#f5f6fa;border-bottom:1px solid #d9dbe6;font-size:calc(12px + var(--z))}
+.bar0 button{height:28px;border-color:#3f3f9a;color:#3f3f9a;font-size:calc(12px + var(--z))}
 .fpanel{background:#f5f6fa;border-bottom:1px solid #d9dbe6;padding:8px 10px;max-height:45vh;overflow:auto}
-.mm{width:100%;height:32px;font-size:13px;margin-bottom:6px}
+.mm{width:100%;height:32px;font-size:calc(13px + var(--z));margin-bottom:6px}
 .rule{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) 30px;gap:4px;margin-bottom:5px}
 .rule.date{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 30px}
 .rule.date input{grid-column:1 / -1;grid-row:2}
-.rule select,.rule input{width:100%;min-width:0;height:32px;font-size:13px}
+.rule select,.rule input{width:100%;min-width:0;height:32px;font-size:calc(13px + var(--z))}
 .rule button{height:32px;padding:0}
 .frow{display:flex;gap:6px;align-items:center;margin-top:4px}.frow .sp{flex:1}
-.frow button{height:32px;font-size:12px}
+.frow button{height:32px;font-size:calc(12px + var(--z))}
 .primary{border:none!important;background:#3f3f9a!important;color:#fff!important}
 .seg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:6px 10px}
-.seg button{height:30px;font-size:12px;border-color:#1f9d9d;color:#0b2f2f}
+.seg button{height:30px;font-size:calc(12px + var(--z));border-color:#1f9d9d;color:#0b2f2f}
 .seg button.on{background:#33cccc;font-weight:700}
-.stat{font-size:11px;padding:4px 10px;display:flex;justify-content:space-between;gap:8px;color:#5b5f70;border-bottom:1px solid #eef0f6}
+.stat{font-size:calc(11px + var(--z));padding:4px 10px;display:flex;justify-content:space-between;gap:8px;color:#5b5f70;border-bottom:1px solid #eef0f6}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
 .scroll{flex:1;min-height:90px;overflow:auto;-webkit-overflow-scrolling:touch}
-.it{background:#dde7f3;color:#1c1c3a;padding:5px 10px;font-size:13px;font-weight:600;position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.it small{display:block;font-weight:400;font-size:11px}
-.rp{text-align:right;white-space:nowrap;color:#3f3f9a;font-size:15px}.rp small{color:#1c1c3a;font-size:10px}
-table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
-th{font-weight:500;font-size:11px;color:#5b5f70;text-align:left;padding:3px 6px;background:#eef0f6;vertical-align:middle}
+.it{background:#dde7f3;color:#1c1c3a;padding:5px 10px;font-size:calc(13px + var(--z));font-weight:600;position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.it small{display:block;font-weight:400;font-size:calc(11px + var(--z))}
+.rp{text-align:right;white-space:nowrap;color:#3f3f9a;font-size:calc(15px + var(--z))}.rp small{color:#1c1c3a;font-size:calc(10px + var(--z))}
+table{width:100%;border-collapse:collapse;font-size:calc(12px + var(--z));table-layout:fixed}
+th{font-weight:500;font-size:calc(11px + var(--z));color:#5b5f70;text-align:left;padding:3px 6px;background:#eef0f6;vertical-align:middle}
 td{padding:7px 6px;border-bottom:1px solid #e3e5ee;overflow-wrap:anywhere;vertical-align:middle}
 tr.st{cursor:pointer}tr.sel td{background:#33cccc;color:#0b2f2f}
 tr.lock td{color:#8a8e9e}
 .pb{height:5px;background:#d9dbe6;border-radius:3px;margin-top:3px}.pb i{display:block;height:5px;background:#3f3f9a;border-radius:3px}
 .pend{color:#8a5a00;font-weight:600}.syn{color:#1f7a45}.bad{color:#b3261e;font-weight:600}
 .fm{border-top:1px solid #b9bccd;background:#f5f6fa;padding:6px 10px 8px}
-.t{font-size:13px;font-weight:600;margin:0 0 4px}
-.fm label{display:block;font-size:11px;line-height:15px;color:#5b5f70;margin:0 0 2px}
-.fm input{display:block;width:100%;min-width:0;height:36px;margin:0;font-size:13px;padding:0 5px;-webkit-appearance:none;appearance:none}
+.t{font-size:calc(13px + var(--z));font-weight:600;margin:0 0 4px}
+.fm label{display:block;font-size:calc(11px + var(--z));line-height:calc(15px + var(--z));color:#5b5f70;margin:0 0 2px}
+.fm input{display:block;width:100%;min-width:0;height:36px;margin:0;font-size:calc(13px + var(--z));padding:0 5px;-webkit-appearance:none;appearance:none}
 .line{display:grid;grid-template-columns:54px minmax(0,1fr) minmax(0,1fr);gap:6px}
 .tw{position:relative;margin-top:6px}
-.fm textarea{display:block;width:100%;min-width:0;height:36px;min-height:36px;resize:none;overflow:auto;scrollbar-width:none;font-size:13px;line-height:18px;padding:8px 18px 8px 6px;margin:0}
+.fm textarea{display:block;width:100%;min-width:0;height:36px;min-height:36px;resize:none;overflow:auto;scrollbar-width:none;font-size:calc(13px + var(--z));line-height:calc(18px + var(--z));padding:8px 18px 8px 6px;margin:0}
 .fm textarea::-webkit-scrollbar{display:none}
 .grip{position:absolute;right:1px;bottom:1px;width:24px;height:24px;cursor:ns-resize;touch-action:none}
 .grip svg{position:absolute;right:2px;bottom:2px;pointer-events:none}
-.wide{width:100%;height:36px;margin-top:6px;font-size:14px}
-.ok{font-size:12px;color:#5b5f70;min-height:15px;margin-top:3px}
-.h{padding:7px 10px;border-bottom:1px solid #e3e5ee;font-size:12px}
+.wide{width:100%;height:36px;margin-top:6px;font-size:calc(14px + var(--z))}
+.ok{font-size:calc(12px + var(--z));color:#5b5f70;min-height:15px;margin-top:3px}
+.h{padding:7px 10px;border-bottom:1px solid #e3e5ee;font-size:calc(12px + var(--z))}
 .h .r1{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600}
-.h .r2{color:#5b5f70;font-size:11px;margin-top:2px}
-.badge{display:inline-flex;align-items:center;line-height:1;height:18px;font-size:10px;font-weight:600;border-radius:10px;padding:0 8px;white-space:nowrap}
+.h .r2{color:#5b5f70;font-size:calc(11px + var(--z));margin-top:2px}
+.badge{display:inline-flex;align-items:center;line-height:1;height:18px;font-size:calc(10px + var(--z));font-weight:600;border-radius:10px;padding:0 8px;white-space:nowrap}
 .badge.p{background:#f7e3ad;color:#5c4300}.badge.s{background:#c9ecd6;color:#10502a}.badge.x{background:#f6cfcc;color:#7a130d}
-.empty{padding:24px;text-align:center;font-size:12px;color:#5b5f70}
+.empty{padding:24px;text-align:center;font-size:calc(12px + var(--z));color:#5b5f70}
 .more{display:flex;width:calc(100% - 20px);height:34px;margin:8px 10px}
 #login{padding:18px}
-#login label{display:block;font-size:12px;color:#5b5f70;margin:12px 0 3px}
-#login input{width:100%;height:40px;padding:0 8px;font-size:15px}
+#login label{display:block;font-size:calc(12px + var(--z));color:#5b5f70;margin:12px 0 3px}
+#login input{width:100%;height:40px;padding:0 8px;font-size:calc(15px + var(--z))}
 #login .wide{margin-top:16px;height:40px}
-#signout{margin:12px 10px;height:32px;font-size:12px}
+#signout{margin:12px 10px;height:32px;font-size:calc(12px + var(--z))}
 .tb{display:flex;gap:6px}
 .btm{display:grid;grid-template-columns:auto minmax(0,1.1fr) minmax(0,1fr);gap:6px;align-items:center;margin-top:6px}
-.btm button{height:36px;font-size:14px}
-.fm .done{display:flex;align-items:center;gap:5px;white-space:nowrap;font-weight:600;font-size:13px;margin:0;color:#1c1c28;line-height:1}
+.btm button{height:36px;font-size:calc(14px + var(--z))}
+.fm .done{display:flex;align-items:center;gap:5px;white-space:nowrap;font-weight:600;font-size:calc(13px + var(--z));margin:0;color:#1c1c28;line-height:1}
 .fm .done input{display:inline-block;width:20px;height:20px;margin:0;-webkit-appearance:checkbox;appearance:auto;accent-color:#3f3f9a}
 .fm input.auto{background:#fff3c4;border-color:#d9a400}
-.scanbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 10px;background:#e6f7f7;border-bottom:1px solid #9fdede;font-size:12px}
-.scanbar button{height:28px;border-color:#3f3f9a;color:#3f3f9a;font-size:12px}
-.warnbox{background:#fde4e1;color:#7a130d;padding:12px;font-size:13px;border-bottom:1px solid #e8a39c}
-.warnbox b{display:block;font-size:15px;margin-bottom:4px}
+.scanbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 10px;background:#e6f7f7;border-bottom:1px solid #9fdede;font-size:calc(12px + var(--z))}
+.scanbar button{height:28px;border-color:#3f3f9a;color:#3f3f9a;font-size:calc(12px + var(--z))}
+.warnbox{background:#fde4e1;color:#7a130d;padding:12px;font-size:calc(13px + var(--z));border-bottom:1px solid #e8a39c}
+.warnbox b{display:block;font-size:calc(15px + var(--z));margin-bottom:4px}
 #cam{position:fixed;inset:0;z-index:50;background:#111;color:#fff;display:flex;flex-direction:column}
 #cam .vw{position:relative;flex:1;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center}
 #cam video{width:100%;height:100%;object-fit:cover}
 #cam .frame{position:absolute;width:62vmin;height:62vmin;border:3px solid #33cccc;border-radius:16px;box-shadow:0 0 0 2000px rgba(0,0,0,.35);pointer-events:none}
-#cammsg{padding:10px 14px;font-size:14px;text-align:center;min-height:40px}
+#cammsg{padding:10px 14px;font-size:calc(14px + var(--z));text-align:center;min-height:40px}
 .cambtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:0 12px 16px}
-.cambtns label,.cambtns button{display:flex;align-items:center;justify-content:center;height:42px;border-radius:8px;border:1px solid #fff;background:transparent;color:#fff;font-size:13px;text-align:center;cursor:pointer}
+.cambtns label,.cambtns button{display:flex;align-items:center;justify-content:center;height:42px;border-radius:8px;border:1px solid #fff;background:transparent;color:#fff;font-size:calc(13px + var(--z));text-align:center;cursor:pointer}
+.locbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 10px;background:#fff;border-bottom:1px solid #9fdede;font-size:calc(12px + var(--z))}
+.locbar button{height:30px;font-size:calc(12px + var(--z));min-width:76px;border-color:#3f3f9a;color:#3f3f9a}
+.locbar button:disabled{opacity:.45}
+.locbar .dot{width:11px;height:11px;margin-right:6px}
 </style>
 </head>
 <body>
 <div id="app">
-<div class="top"><div><b>PlanExc site</b><span id="proj"></span></div><div class="tb"><button class="sync" id="scanb" hidden>Scan</button><button class="sync" id="syncb" hidden>Sync</button></div></div>
+<div class="top"><div><b>PlanExc site</b><span id="proj"></span></div><div class="tb"><button class="sync" id="aab" title="Text size" aria-label="Text size">A+</button><button class="sync" id="scanb" hidden>Scan</button><button class="sync" id="syncb" hidden>Sync</button></div></div>
 
 <div id="login" hidden>
 <label for="email">Email</label><input id="email" type="email" autocomplete="username" autocapitalize="off">
@@ -107,6 +115,7 @@ tr.lock td{color:#8a8e9e}
 <div class="frow"><button id="addr">Add rule</button><span class="sp"></span><button id="clr">Clear</button><button class="primary" id="apply">Apply</button></div></div>
 </div>
 <div class="scanbar" id="scanbar" hidden><span id="scantext"></span><button id="showall">Show all</button></div>
+<div class="locbar" id="locbar" hidden><span id="loctext"></span><button id="cap">Capture</button></div>
 <div class="seg" id="seg" hidden></div>
 <div class="stat" id="stat" hidden><span id="cnt"></span><span id="netst"></span></div>
 <div class="scroll" id="list" hidden></div>
@@ -128,7 +137,8 @@ var PAGE_SIZE=40, FIELDS=['Item ID','Item description','Stage name','Activity na
     OPS=['Contains','Equals','Not equal','Greater than','Less than','Blank'], MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 /* Build04BU: when the page is on its own web address, PlanExc writes the Google script address here. */
 var SCRIPT='https://script.google.com/macros/s/AKfycbxBQs5XIHlhm-9HSPpI3sl8fZqzkpOvvtKi379pCl_Xxe_8GEh8Ie--ZM5NZSgS9mmU/exec';
-var scans=[], scanned=null, startCode='', stream=null, scanning=false, readerP=null, lastMiss=0;
+var watch=null, locEntry=null, locTimer=null, shownScan=null, textSize=0,
+    scans=[], scanned=null, startCode='', stream=null, scanning=false, readerP=null, lastMiss=0;
 var mem={}, token='', email='', data=null, hist=[], rules=[blankRule()], active=[], anyR=false, sel=null, page='Update', mode='Agreed', limit=PAGE_SIZE,
     note='', waiting=false, busy=false, lastStamp='', outArmed=false, vals0=null;
 
@@ -163,7 +173,7 @@ function call(name,args,ok,fail){
 
 /* ---- sign in ---- */
 function showLogin(text){
-  el('login').hidden=false;['tabs','fwrap','scanbar','seg','stat','list','upd','pln','syncb','scanb'].forEach(function(i){el(i).hidden=true});
+  el('login').hidden=false;['tabs','fwrap','scanbar','locbar','seg','stat','list','upd','pln','syncb','scanb'].forEach(function(i){el(i).hidden=true});
   el('email').value=email;el('pin').value='';el('lmsg').textContent=text||'';el('proj').textContent=data?data.project.code:'';
 }
 function signIn(){
@@ -175,18 +185,18 @@ function signIn(){
     if(!r||!r.ok){m.textContent=(r&&r.error)||'Sign in failed.';return}
     var other=email&&email!==e;email=e;token=r.token;write('px_email',email);write('px_token',token);
     if(other||!hist.length)hist=read(queueKey())||[];
-    if(other||!scans.length)scans=read(scanKey())||[];
+    if(other||!scans.length){scans=read(scanKey())||[];scans.forEach(function(s){if(s.loc==='asking')settleScan(s)})}
     setData(r.data);start();
   },function(x){el('signin').disabled=false;m.textContent='Could not reach Google. '+x.message});
 }
 function signOut(){
   if(!outArmed){outArmed=true;render();return}
-  outArmed=false;token='';write('px_token',null);data=null;write('px_data',null);sel=null;showLogin(pending()?'Pending updates stay on this phone until you sign in again.':'');
+  outArmed=false;finishLocation(true);shownScan=null;token='';write('px_token',null);data=null;write('px_data',null);sel=null;showLogin(pending()?'Pending updates stay on this phone until you sign in again.':'');
 }
 function setData(d){data=d;write('px_data',{email:email,data:d})}
 function start(){
   el('login').hidden=true;['tabs','stat','list','syncb','scanb'].forEach(function(i){el(i).hidden=false});
-  el('proj').textContent=data.project.code+(data.project.asOn?' | data date '+longDate(data.project.asOn):'');
+  el('proj').textContent=data.project.code+(data.project.asOn?' | As On '+longDate(data.project.asOn):'');
   sel=null;limit=PAGE_SIZE;drawRules();clearForm();render();
   if(startCode){var c=startCode;startCode='';handleCode(c)}
 }
@@ -263,6 +273,7 @@ function render(){
     el('fsum').textContent=active.length?active.length+' rule'+(active.length>1?'s':'')+' - '+total+' of '+data.items.length+' items':'No filter - '+data.items.length+' items';
   }
   var list=el('list'),top=list.scrollTop;list.innerHTML=h;list.scrollTop=top;
+  drawLocation();
   el('cnt').textContent=note||(np?np+' pending sync':'Nothing pending');
   var on=navigator.onLine!==false;el('netst').innerHTML='<span class="dot" style="background:'+(on?'#2e9e5b':'#d33')+'"></span>'+(on?'Online':'Offline');
   var b=el('syncb');b.textContent=busy?'Syncing...':np?'Sync '+np:'Sync';b.className='sync'+(!on&&np?' off':'');
@@ -289,7 +300,7 @@ function save(){
   if(!s.ok){if(advance(i,j))el('msg').textContent='Skipped a stage that is not committed.';return}
   var raw=el('fp').value,p=Number(raw),st=el('fs').value,fi=el('ff').value,r=el('fr').value.trim();
   var change={p:raw!==vals0.p,s:st!==vals0.s,f:fi!==vals0.f,r:r!==vals0.r.trim()};
-  if(!change.p&&!change.s&&!change.f&&!change.r){if(advance(i,j))el('msg').textContent='No change. Moved to the next stage.';else m.textContent='No change.';return}
+  if(!change.p&&!change.s&&!change.f&&!change.r){finishLocation();if(advance(i,j))el('msg').textContent='No change. Moved to the next stage.';else m.textContent='No change.';return}
   if(raw===''||!(p>=0&&p<=100)){m.textContent='Enter progress from 0 to 100.';return}
   if((change.s&&!st)||(change.f&&!fi)||(change.r&&!r&&vals0.r)){m.textContent='A recorded value cannot be cleared here. Ask the planner.';return}
   if(st&&fi&&fi<st){m.textContent='Finish cannot be before start.';return}
@@ -305,8 +316,9 @@ function save(){
   var entry={id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),time:stamp(),state:'pending',item:it.px,stage:s.px,itemId:it.id,stageId:s.id,stageName:s.name,
     send:send,show:{p:p,s:st,f:fi,r:r}};
   hist.push(entry);var kept=saveHist();note='';waiting=false;
+  finishLocation();
   var text='Saved. See History: Pending Sync.';
-  if(late)text='Saved. The date is after the data date; tell the planner.';
+  if(late)text='Saved. The date is after the As On Date.';
   if(!kept)text='Saved on this page only. Sync before closing it.';
   if(!advance(i,j))render();el('msg').textContent=text;
 }
@@ -314,6 +326,7 @@ function save(){
 /* ---- sync ---- */
 function sync(auto){
   if(busy||!token)return;
+  if(!auto)finishLocation();
   var np=pendingUpdates(),all=pending();
   if(navigator.onLine===false){waiting=all>0;note=all?all+' waiting for connection':'Offline';render();return}
   /* Scans first (their location may still be on its way; those wait for the next sync). */
@@ -347,7 +360,7 @@ function refresh(done){
     if(r&&r.ok){var keep=null;if(sel){var a=sel.split('.');keep=[data.items[+a[0]].px,data.items[+a[0]].stages[+a[1]].px]}
       /* anything typed but not yet saved stays in the form */
       var typed=!!vals0&&(el('fp').value!==vals0.p||el('fs').value!==vals0.s||el('ff').value!==vals0.f||el('fr').value!==vals0.r);
-      setData(r.data);el('proj').textContent=data.project.code+(data.project.asOn?' | data date '+longDate(data.project.asOn):'');
+      setData(r.data);el('proj').textContent=data.project.code+(data.project.asOn?' | As On '+longDate(data.project.asOn):'');
       sel=null;if(keep){data.items.forEach(function(it,i){if(it.px===keep[0])it.stages.forEach(function(s,j){if(s.px===keep[1])sel=i+'.'+j})})}
       if(!sel)clearForm();else if(!typed){var b=sel.split('.');pick(+b[0],+b[1])}
       note=done;render();return}
@@ -379,7 +392,7 @@ function handleCode(text){
   var label=list.length?(tag.k==='C'?(list[0].cid||list[0].name):list[0].id)+(tag.p?' #'+tag.p:''):'';
   var noteText=!tag?'Unknown tag':tag.s==='R'?'Replaced tag':'';
   var entry={id:newId(),time:stamp(),state:'pending',tag:code,label:label,note:noteText,lat:null,lon:null,acc:null,loc:'asking'};
-  scans.push(entry);saveScans();locate(entry);
+  finishLocation(true);scans.push(entry);saveScans();shownScan=entry;locate(entry);
   if(!tag)scanned={blocked:true,title:'This label is not known',msg:'It is not in the list the planner published. Updates are not accepted from it. Please tell the planner.'};
   else if(tag.s==='R')scanned={blocked:true,k:tag.k,r:tag.r,label:label,title:'This tag was replaced',msg:label+', issue '+(tag.i||'')+'. A newer label has been printed, so updates are not accepted from this one. Please tell the planner.'};
   else if(!list.length)scanned={blocked:true,k:tag.k,r:tag.r,label:label,title:'Not in the published list',msg:'Ask the planner to publish again.'};
@@ -391,11 +404,55 @@ function handleCode(text){
   if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}
   render();return true;
 }
-function locate(entry){
+/* The location is read while the user stands at the label: the best (smallest) accuracy is kept until the user
+   taps Capture, saves, syncs, scans again, or three minutes pass. */
+function locate(entry,again){
   if(!navigator.geolocation){entry.loc='none';saveScans();return}
-  navigator.geolocation.getCurrentPosition(function(p){entry.lat=p.coords.latitude;entry.lon=p.coords.longitude;entry.acc=p.coords.accuracy;entry.loc='ok';saveScans();render()},
-    function(){entry.loc='none';entry.note=(entry.note?entry.note+'; ':'')+'location not available';saveScans();render()},{enableHighAccuracy:true,timeout:15000,maximumAge:20000});
+  locEntry=entry;entry.loc='asking';entry.fresh=!!again;delete entry.finish;
+  watch=navigator.geolocation.watchPosition(function(p){
+      if(locEntry!==entry)return;
+      if(entry.fresh||entry.acc===null||p.coords.accuracy<=entry.acc){entry.lat=p.coords.latitude;entry.lon=p.coords.longitude;entry.acc=p.coords.accuracy;entry.fresh=false}
+      saveScans();if(entry.finish)finishLocation(true);else render()},
+    function(e){if(locEntry!==entry)return;if(e&&e.code===1||entry.finish)finishLocation(true)},
+    {enableHighAccuracy:true,maximumAge:0,timeout:30000});
+  locTimer=setTimeout(function(){finishLocation(true)},180000);
+  saveScans();
 }
+/* Without force, a scan that has no reading yet waits a little longer for the first one. */
+function finishLocation(force){
+  var entry=locEntry;if(!entry)return;
+  if(!force&&(entry.lat===null||entry.fresh)){if(!entry.finish){entry.finish=true;clearTimeout(locTimer);locTimer=setTimeout(function(){finishLocation(true)},20000)}return}
+  if(watch!==null&&navigator.geolocation)navigator.geolocation.clearWatch(watch);
+  clearTimeout(locTimer);watch=null;locEntry=null;
+  settleScan(entry);saveScans();render();
+}
+function settleScan(entry){
+  delete entry.finish;delete entry.fresh;
+  entry.loc=entry.lat!==null&&entry.lat!==undefined?'ok':'none';
+  if(entry.loc==='none'&&String(entry.note||'').indexOf('location not available')<0)entry.note=(entry.note?entry.note+'; ':'')+'location not available';
+}
+/* The scan in progress: how accurate the location is now, and Capture (or Retake). */
+function drawLocation(){
+  var e=shownScan,bar=el('locbar'),b=el('cap');
+  bar.hidden=!(e&&scanned&&page==='Update');
+  if(bar.hidden)return;
+  var live=e===locEntry,has=e.lat!==null&&e.lat!==undefined,a=has?Math.max(1,Math.round(e.acc)):0;
+  var colour=!has?(live?'#8a8e9e':'#d33'):a>50?'#d33':a>15?'#e0a100':'#2e9e5b',text;
+  if(live)text=!has?'Finding your location...':'<b>\u00b1'+a+' m</b> '+(a>15?'improving, please wait':'good, tap Capture');
+  else text=has?'<b>Location captured, \u00b1'+a+' m</b>':'Location not available';
+  el('loctext').innerHTML='<span class="dot" style="background:'+colour+'"></span>'+text;
+  b.textContent=live?'Capture':has?'Retake':'Try again';b.disabled=live&&!has;b.hidden=!live&&e.state!=='pending';
+  b.className=live&&has&&a<=15?'primary':'';
+}
+function captureTap(){
+  if(!shownScan)return;
+  if(shownScan===locEntry){finishLocation(true);return}
+  if(shownScan.state!=='pending')return;
+  shownScan.note=String(shownScan.note||'').replace(/(; )?location not available/,'');
+  finishLocation(true);locate(shownScan,true);render();
+}
+/* ---- text size: normal, one larger, two larger ---- */
+function applyTextSize(){document.documentElement.style.setProperty('--z',textSize+'px');el('aab').textContent=textSize===2?'A':'A+'}
 function reader(){
   if(readerP)return readerP;
   readerP=new Promise(function(ok){if(window.ZXingWASM){ok();return}
@@ -462,7 +519,10 @@ function photoChosen(input){
 /* ---- events ---- */
 el('scanb').onclick=openScan;el('camx').onclick=closeScan;
 el('photo').onchange=function(){photoChosen(this)};el('gallery').onchange=function(){photoChosen(this)};
-el('showall').onclick=function(){scanned=null;limit=PAGE_SIZE;clearForm();render()};
+el('showall').onclick=function(){finishLocation();shownScan=null;scanned=null;limit=PAGE_SIZE;clearForm();render()};
+el('cap').onclick=captureTap;
+el('aab').onclick=function(){textSize=(textSize+1)%3;write('px_font',textSize);applyTextSize()};
+window.addEventListener('pagehide',function(){if(locEntry){settleScan(locEntry);saveScans()}});
 el('dn').onchange=applyDone;el('dd').onchange=function(){if(el('dn').checked)applyDone()};
 el('signin').onclick=signIn;el('pin').onkeydown=function(e){if(e.key==='Enter')signIn()};
 el('syncb').onclick=function(){sync(false)};
@@ -494,6 +554,9 @@ if(!startCode&&window.google&&google.script&&google.script.url)google.script.url
 email=read('px_email')||'';token=read('px_token')||'';
 hist=email?(read(queueKey())||[]):[];
 scans=email?(read(scanKey())||[]):[];
+/* A page closed while a location was being read: keep what it had, so the scan can be sent. */
+scans.forEach(function(s){if(s.loc==='asking')settleScan(s)});if(scans.length)saveScans();
+textSize=Number(read('px_font'))||0;if(!(textSize>=0&&textSize<=2))textSize=0;applyTextSize();
 hist.forEach(function(h){if(h.time>lastStamp)lastStamp=h.time});
 var cached=read('px_data');
 if(token&&cached&&cached.email===email){data=cached.data;start();if(navigator.onLine!==false){busy=true;refresh('')}}
